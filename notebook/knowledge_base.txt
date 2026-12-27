@@ -1,0 +1,27 @@
+# Project Alpha: Product & Operations Guide
+
+## 1. Product Overview
+Project Alpha is a smart wearable device designed to track real-time biometric data and ambient audio cues. It connects to a mobile companion app via Bluetooth Low Energy (BLE 5.2) and requires no continuous internet connection for basic logging.
+
+## 2. Hardware Specifications
+- **Processor:** Dual-core ARM Cortex-M4 running at 64 MHz.
+- **Sensors:** Optical heart-rate monitor, 3-axis accelerometer, and dual MEMS microphones.
+- **Battery Life:** Up to 72 hours on a single charge with continuous audio monitoring disabled; 24 hours with continuous audio enabled.
+- **Charging Time:** 0% to 100% in 45 minutes using a standard USB-C cable.
+
+## 3. Software & API Architecture
+- **Backend Framework:** Built using FastAPI with asynchronous request handling.
+- **Data Validation:** All incoming sensor payloads are validated using Pydantic V2 schemas before database insertion.
+- **Database:** Time-series sensor logs are stored in PostgreSQL, while vector embeddings for user notes are indexed in FAISS.
+
+## 4. Troubleshooting & FAQs
+### Q: Why is the device blinking red three times?
+A: Three consecutive red blinks indicate that the battery level has dropped below 10% and the device has entered low-power sleep mode.
+
+### Q: How do I reset the Bluetooth pairing?
+A: Press and hold the side physical button for 10 seconds until the LED flashes blue rapidly. This clears all previously paired devices.
+
+## 5. Warranty & Return Policy
+- **Standard Warranty:** All hardware units include a 12-month manufacturer warranty covering battery defects and sensor malfunctions.
+- **Water Damage:** Physical cracks and liquid submersion beyond 1 meter are not covered under the standard warranty.
+- **Returns:** Unused items can be returned within 15 days of delivery for a full refund, provided the original packaging is intact.
